@@ -37,5 +37,66 @@
 *.out
 *.app
 
-# debug information files
+# Debug Information Files
 *.dwo
+
+# Build Directories
+/build/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt
+compile_commands.json
+
+# Keys
+/keys/*
+!key/.gitkeep
+
+# Generated Encrypted Files
+*.davy
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# VSCode
+.vscode/
+
+# JetBrains
+.idea/
+
+# Vim 
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Temp files
+*.tmp 
+*.temp 
+
+# Coverage / Test Artifacts
+coverage/
+*.gcda
+*.gcno
+
+# Sensitive data
+*.key
+*.pem
+*.crt
+
+# Memory dumps / crash files
+*.core
+*.dump
+
+# Backup files
+*~
+*.bak
+
+# Executables 
+davy
