@@ -15,11 +15,12 @@ include_directories(include)
 # Comment out files until you have actual content in them to avoid build errors
 set(DAVY_LIB_SOURCES
     src/bigint.cpp
-    # src/modexp.cpp
-    # src/prime.cpp
-    # src/rsa.cpp
-    # src/aes.cpp
-    # src/format.cpp
+    src/modmath.cpp
+    src/prime.cpp
+    src/rsa.cpp
+    src/aes.cpp
+    src/format.cpp
+    src/davy.cpp
 )
 
 # 4. BigInt Test Executable
@@ -28,6 +29,35 @@ add_executable(test_bigint
     tests/test_bigint.cpp 
     src/bigint.cpp
 )
+
+add_executable(test_modmath 
+    tests/test_modmath.cpp 
+    src/bigint.cpp
+    src/modmath.cpp
+)
+
+add_executable(test_prime 
+    tests/test_prime.cpp 
+    src/bigint.cpp
+    src/modmath.cpp
+    src/prime.cpp
+)
+target_link_libraries(test_prime PRIVATE OpenSSL::SSL OpenSSL::Crypto)
+
+add_executable(test_rsa 
+    tests/test_rsa.cpp 
+    src/bigint.cpp
+    src/modmath.cpp
+    src/prime.cpp
+    src/rsa.cpp
+)
+target_link_libraries(test_rsa PRIVATE OpenSSL::SSL OpenSSL::Crypto)
+
+add_executable(test_aes 
+    tests/test_aes.cpp 
+    src/aes.cpp
+)
+target_link_libraries(test_aes PRIVATE OpenSSL::SSL OpenSSL::Crypto)
 
 # 5. Main Project Executable
 # Only enabled if main.cpp exists and is not empty

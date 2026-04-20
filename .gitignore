@@ -100,3 +100,9 @@ coverage/
 
 # Executables 
 davy
+
+# Secret files
+secret_restored.txt
+secret.txt.decrypted
+
+uncommit/
