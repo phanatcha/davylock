@@ -31,6 +31,7 @@ DavyLock/
 │   ├── aes.cpp          ← EVP encrypt/decrypt
 │   ├── format.cpp       ← Serialize/deserialize keys + headers
 │   ├── davy.cpp         ← Hybrid encryption orchestration
+│   ├── cloud.cpp        ← AWS SDK S3 cloud upload
 │   └── main.cpp         ← CLI entry point
 ├── tests/
 │   ├── test_bigint.cpp  ← Arithmetic, shift, and comparison tests
@@ -112,6 +113,16 @@ Creates `keys/pub.davy` (public key) and `keys/priv.davy` (private key).
 ### Decrypt a File
 ```bash
 ./build/davy decrypt --priv keys/priv.davy secret.txt.davy
+```
+
+### Push to Cloud (S3)
+```bash
+./build/davy cloud-push my-secure-bucket secret.txt.davy
+```
+
+### Pull from Cloud (S3)
+```bash
+./build/davy cloud-pull my-secure-bucket secret.txt.davy downloaded.davy
 ```
 
 ## Running Tests

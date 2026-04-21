@@ -6,6 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # 1. Find OpenSSL
 find_package(OpenSSL REQUIRED)
+find_package(AWSSDK REQUIRED COMPONENTS s3)
 
 # 2. Include Directories
 # Since CMakeLists.txt is in the root, 'include' is just a subdirectory
@@ -21,6 +22,7 @@ set(DAVY_LIB_SOURCES
     src/aes.cpp
     src/format.cpp
     src/davy.cpp
+    src/cloud.cpp
 )
 
 # 4. BigInt Test Executable
@@ -63,7 +65,7 @@ target_link_libraries(test_aes PRIVATE OpenSSL::SSL OpenSSL::Crypto)
 # Only enabled if main.cpp exists and is not empty
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp")
     add_executable(davy ${DAVY_LIB_SOURCES} src/main.cpp)
-    target_link_libraries(davy PRIVATE OpenSSL::SSL OpenSSL::Crypto)
+    target_link_libraries(davy PRIVATE OpenSSL::SSL OpenSSL::Crypto ${AWSSDK_LINK_LIBRARIES})
 endif()
 
 # 6. Ensure keys directory exists

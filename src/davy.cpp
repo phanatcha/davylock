@@ -20,7 +20,8 @@ void davy_keygen(const std::string &output_dir, size_t bit_len) {
     try {
       fs::create_directories(output_dir);
     } catch (const fs::filesystem_error &e) {
-      throw std::runtime_error("Failed to create directory: " + std::string(e.what()));
+      throw std::runtime_error("Failed to create directory: " +
+                               std::string(e.what()));
     }
   }
 
@@ -135,7 +136,8 @@ void davy_decrypt(const std::string &priv_key_path,
     output_path = davy_path;
     if (output_path.size() > 5 &&
         output_path.substr(output_path.size() - 5) == ".davy") {
-      output_path = output_path.substr(0, output_path.size() - 5) + ".decrypted";
+      output_path =
+          output_path.substr(0, output_path.size() - 5) + ".decrypted";
     } else {
       output_path += ".decrypted";
     }
